@@ -123,7 +123,7 @@ class Mixers {
     }
 };
 
-class Ut64X {
+class SAF256 {
   public:
     using stateLike = array<uint64_t, 4>;
 
@@ -178,7 +178,7 @@ class Ut64X {
     };
 
   public:
-    Ut64X(uint64_t s) : pseed(s) {}
+    SAF256(uint64_t s) : pseed(s) {}
 
     stateLike hash(const bytes_t input) {
         stateLike state = seed(pseed);
@@ -211,7 +211,7 @@ class Ut64X {
         double seconds = std::chrono::duration<double>(end - start).count();
         double bytes = rounds * 64;
 
-        printf("\nUt64X Benchmark\n\n");
+        printf("\nSAF256 Benchmark\n\n");
         printf("checksum: %lu\n", sink);
         printf("rounds: %" PRIu64 "\n", rounds);
         printf("time: %.5f s\n", seconds);
@@ -219,10 +219,10 @@ class Ut64X {
     }
 };
 
-void Ut64X_wrapper(void *data, size_t len, uint64_t seed, void *out) {
-    Ut64X h(seed);
+void SAF256_wrapper(void *data, size_t len, uint64_t seed, void *out) {
+    SAF256 h(seed);
 
-    Ut64X::stateLike result =
+    SAF256::stateLike result =
         h.hash({.b = static_cast<unsigned char *>(data), .len = len});
 
     memcpy(out, &result, sizeof(result));
@@ -235,9 +235,9 @@ int usage(char *argv0) {
 
 int main(int argc, char *argv[]) {
     hash_test::hash_test_ctx ctx = {
-        .name = "Ut64X",
+        .name = "SAF256",
         .hash_size = 32,
-        .func = Ut64X_wrapper,
+        .func = SAF256_wrapper,
     };
 
     if (argc < 2)
@@ -249,7 +249,7 @@ int main(int argc, char *argv[]) {
         return usage(argv[0]);
 
     if (mode == "bench") {
-        Ut64X *h = new Ut64X(0xdeadbeef13371337);
+        SAF256 *h = new SAF256(0xdeadbeef13371337);
         h->bench(1 << 24);
     } else
         hash_test::ht_run_all(&ctx);
