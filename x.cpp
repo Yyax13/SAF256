@@ -215,7 +215,8 @@ class SAF256 {
         printf("checksum: %lu\n", sink);
         printf("rounds: %" PRIu64 "\n", rounds);
         printf("time: %.5f s\n", seconds);
-        printf("throughput: %.5f GB/s\n\n", bytes / seconds / 1e9);
+        printf("throughput: %.5f GB/s\n", bytes / seconds / 1e9);
+        printf("avg time/hash: %.5f ns/hash\n\n", (seconds * 1e9) / rounds);
     }
 };
 
